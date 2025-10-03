@@ -1,0 +1,93 @@
+@model TaxCalculator.Admin.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+    Layout = "_LoginLayout";   // same layout jaisa aap Login me use kar rahi ho
+}
+
+<div class="card">
+    <div class="card-body">
+        <div class="text-center mb-4">
+            <h2 class="login-title">Register</h2>
+            <p class="login-subtitle">Create your account</p>
+        </div>
+
+        <form asp-controller="Auth" asp-action="Register" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="UserName" class="form-label">Username</label>
+                <input asp-for="UserName" class="form-control" placeholder="Enter your username" autocomplete="username" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" placeholder="Enter your email" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">Password</label>
+                <input asp-for="Password" class="form-control" placeholder="Enter your password" autocomplete="new-password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword" class="form-label">Confirm password</label>
+                <input asp-for="ConfirmPassword" class="form-control" placeholder="Confirm your password" autocomplete="new-password" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">Register</button>
+            </div>
+        </form>
+
+        <hr class="my-4">
+
+        <div class="text-center">
+            <p class="text-muted small">Already have an account? <a asp-controller="Auth" asp-action="Login" class="text-decoration-none">Login here</a></p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        (function () {
+            // Password toggle for main password field
+            const passwordToggle = document.getElementById('password-toggle');
+            const passwordInput = document.getElementById('Password');
+            if (passwordToggle && passwordInput) {
+                passwordToggle.addEventListener('click', function () {
+                    const isPassword = passwordInput.getAttribute('type') === 'password';
+                    passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+                    this.setAttribute('aria-pressed', String(isPassword));
+                    this.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+                    const icon = this.querySelector('i');
+                    if (icon) {
+                        icon.classList.toggle('bi-eye');
+                        icon.classList.toggle('bi-eye-slash');
+                    }
+                });
+            }
+
+            // Password toggle for confirm password field
+            const confirmPasswordToggle = document.getElementById('confirm-password-toggle');
+            const confirmPasswordInput = document.getElementById('ConfirmPassword');
+            if (confirmPasswordToggle && confirmPasswordInput) {
+                confirmPasswordToggle.addEventListener('click', function () {
+                    const isPassword = confirmPasswordInput.getAttribute('type') === 'password';
+                    confirmPasswordInput.setAttribute('type', isPassword ? 'text' : 'password');
+                    this.setAttribute('aria-pressed', String(isPassword));
+                    this.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+                    const icon = this.querySelector('i');
+                    if (icon) {
+                        icon.classList.toggle('bi-eye');
+                        icon.classList.toggle('bi-eye-slash');
+                    }
+                });
+            }
+        })();
+    </script>
+}

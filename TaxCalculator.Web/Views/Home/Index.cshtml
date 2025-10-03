@@ -1,0 +1,296 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<style>
+    .calculate-salry-tax-btn {
+        background-color: #322153;
+        font-size: 16px;
+        font-family: 'Roboto', sans-serif;
+        font-weight: 600;
+        color: #fff;
+        padding: 12px 40px !important;
+        border-radius: 100px;
+        letter-spacing: 1px;
+        margin-top:25px;
+        display: inline-block
+    }
+</style>
+
+<!-- Banner Start -->
+<div id="top" class="header">
+    <div class="container header-container">
+        <div class="d-none d-lg-block col-lg-6  header-img-section">
+            <img src="images/banner.svg" class="img-fluid" alt="banner">
+        </div>
+        <div class="col-lg-5 offset-lg-1 col-sm-12 header-title-section">
+            <p class="header-subtitle">Tax Calculator</p>
+            <h1 class="header-title">A personal loan for multiple purposes!</h1>
+            <p class="header-title-text">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut quis vestibulum ante,
+                id gravida sem. Nam dictum ornare dictum. Sed congue accumsan arcu quis consectetur.
+            </p>
+            <div class="learn-more-btn-section">
+                <a class="nav-link learn-more-btn btn-invert" href="#services">Learn More</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Banner End -->
+<!-- calculator Start -->
+<section id="calculator" class="calculator-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h2 class="section-heading">Salary Tax Calculator</h2>
+                <p class="section-para">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas odio sem, tempor
+                    egestas libero at, fermentum posuere quam. Vestibulum dapibus vulputate sapien. Donec pulvinar libero at ex
+                    tristique commodo.
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4">
+                <form class="form-calculator">
+                    <div class="form-group">
+                        <label>Tax Year:</label>
+                        <div class="input-group mb-4">
+                            <select id="input-year" class="form-select form-control bg-white">
+                                <option selected="" disabled="">Choose Year</option>
+                                <option value="2024-2025" selected="">
+                                    2024 to 2025
+                                </option>
+                                <option value="2023-2024">
+                                    2023 to 2024
+                                </option>
+                                <option value="2022-2023">
+                                    2022 to 2023
+                                </option>
+                                <option value="2021-2022">
+                                    2021 to 2022
+                                </option>
+                                <option value="2020-2021">
+                                    2020 to 2021
+                                </option>
+                                <option value="2019-2020">
+                                    2019 to 2020
+                                </option>
+                                <option value="2018-2019">
+                                    2018 to 2019
+                                </option>
+                                <option value="2017-2018">
+                                    2017 to 2018
+                                </option>
+                                <option value="2016-2017">
+                                    2016 to 2017
+                                </option>
+                                <option value="2015-2016">
+                                    2015 to 2016
+                                </option>
+                                <option value="2014-2015">
+                                    2014 to 2015
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Monthly Income :</label>
+                        <div class="input-group mb-3">
+                            <input id="input-salary" type="text" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <button class="calculate-salry-tax-btn btn-invert" onclick="calculateTax()" type="button">Calculate</button>
+                    </div>
+
+                </form>
+            </div>
+            <div class="col-lg-4">
+                <div class="emi-details">
+                    <div class="emi-details-head">
+                        <h2>Your Monthly Details</h2>
+                    </div>
+                    <div class="emi-details-box">
+                        <span>Monthly Salary</span>
+                        <h6>PKR <span id="monthly-salary">0</span></h6>
+                    </div>
+                    <div class="emi-details-box">
+                        <span>Monthly Tax</span>
+                        <h6>PKR <span id="monthly-tax">0</span></h6>
+                    </div>
+                    <div class="emi-details-box no-bottom-border">
+                        <span>Salary After Tax</span>
+                        <h6>PKR <span id="salary-after-tax">0</span></h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="emi-details">
+                    <div class="emi-details-head">
+                        <h2>Your Yearly Details</h2>
+                    </div>
+                    <div class="emi-details-box">
+                        <span>Yearly Salary</span>
+                        <h6>PKR <span id="yearly-salary">0</span></h6>
+                    </div>
+                    <div class="emi-details-box">
+                        <span>Yearly Tax</span>
+                        <h6>PKR <span id="yearly-income-after-tax">0</span></h6>
+                    </div>
+                    <div class="emi-details-box no-bottom-border">
+                        <span>Yearly After Tax</span>
+                        <h6>PKR <span id="yearly-tax">0</span></h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- calculator End -->
+
+<!-- services Start -->
+<section id="faqs" class="services-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h2 class="section-heading">Salary Tax Slabs According to Budget 2024 – 25</h2>
+                <p class="section-para mb-4">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas odio sem, tempor
+                    egestas libero at, fermentum posuere quam. Vestibulum dapibus vulputate sapien. Donec pulvinar libero at ex
+                    tristique commodo.
+                </p>
+                <div class="accordion mt-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="mb-0">
+                                <button class="btn  btn-block text-left" type="button" data-toggle="collapse" data-target="#faq1">
+                                    Salary income is under PKR 600,000
+                                </button>
+                            </h2>
+                        </div>
+
+                        <div id="faq1" class="collapse show">
+                            <div class="card-body">
+                                If the annual salary income does not exceed PKR 600,000, then the income tax rate is 0%.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="mb-0">
+                                <button class="btn  btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#faq2">
+                                    Salary income exceeds PKR 600,000 but is under PKR 1.2 Million
+                                </button>
+                            </h2>
+                        </div>
+                        <div id="faq2" class="collapse">
+                            <div class="card-body">
+                                If the annual salary income exceeds PKR 600,000 but does not exceed PKR 1.2 million, then the rate of income tax is 5% of the amount exceeding PKR 600,000.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="mb-0">
+                                <button class="btn  btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#faq3">
+                                    Salary income exceeds PKR 1.2 Million but is under PKR 2.2 Million
+                                </button>
+                            </h2>
+                        </div>
+                        <div id="faq3" class="collapse">
+                            <div class="card-body">
+                                If the annual taxable income exceeds PKR 1.2 million but does not exceed PKR 2.2 million, the income tax rate is PKR 30,000 plus 15% of the amount exceeding PKR 1.2 million.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header" id="faq4">
+                            <h2 class="mb-0">
+                                <button class="btn  btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Salary income exceeds PKR 2.2 Million but is under PKR 3.2 Million
+                                </button>
+                            </h2>
+                        </div>
+                        <div id="faq4" class="collapse" >
+                            <div class="card-body">
+                                If the annual salary income exceeds PKR 2.2 million but does not exceed PKR 3.2 million, then the income tax rate is a flat PKR 180,000 plus 25% of the amount exceeding PKR 2.2 million.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="mb-0">
+                                <button class="btn  btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#faq5">
+                                    Salary income exceeds PKR 3.2 Millions but is under PKR 4.1 Millions
+                                </button>
+                            </h2>
+                        </div>
+                        <div id="faq5" class="collapse" >
+                            <div class="card-body">
+                                If the annual salary income exceeds PKR 3.2 million but does not exceed PKR 4.1 million, then the income tax rate is a flat PKR 430,000 plus 30% of the amount that exceeds PKR 3.2 million.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="mb-0">
+                                <button class="btn  btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#faq6">
+                                    Salary income exceeds PKR 4.1 million
+                                </button>
+                            </h2>
+                        </div>
+                        <div id="faq6" class="collapse">
+                            <div class="card-body">
+                                If the annual salary income exceeds PKR 4.1 million, the income tax rate is a flat PKR 700,000 plus 35% of the amount exceeding PKR 4.1 million.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- services End -->
+
+<!-- contact Start -->
+<section id="contact" class="contact-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h2 class="section-heading">Get In Touch</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. libero at, fermentum posuere quam.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 d-none d-lg-block">
+                <img src="images/contact.svg" class="img-fluid" alt="blog">
+            </div>
+            <div class="col-lg-6">
+                <form class="contact-form">
+                    <div class="contact-form-head">
+                        <h3>Send Message</h3>
+                    </div>
+                    <div class="contact-form-inner">
+                        <div class="form-group">
+                            <input type="text" class="form-control" id="name" placeholder="Name">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" id="email" placeholder="Email">
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" id="message" placeholder="Write Your Message"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- contact End -->
